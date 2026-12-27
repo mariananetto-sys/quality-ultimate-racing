@@ -126,9 +126,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .baixar-dentro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem clamp(2rem, 6vw, 6rem); }
 .baixar-principal p { margin: 1rem 0 2rem; font-size: 1.25rem; }
 .baixar-principal .peso { font-size: 1.05rem; color: var(--lilas); margin: 1.75rem 0 0; }
-.passos { padding-left: 1.4rem; display: grid; gap: 1.25rem; align-content: start; }
-.passos li::marker { font-weight: 700; color: var(--ouro); }
-.passos strong { display: block; }
+#porta { margin-top: 2rem; }
 .requisitos { grid-column: 1 / -1; border-top: 2px solid var(--violeta-claro); padding-top: 2rem; }
 .requisitos ul { padding-left: 1.2rem; margin: .75rem 0 1.5rem; }
 summary { cursor: pointer; font-weight: 600; padding: .5rem 0; width: fit-content; }
@@ -141,11 +139,39 @@ footer { background: var(--noite); color: var(--lilas); padding: 1.5rem var(--ma
 footer a { margin-left: 1.5rem; }
 footer a:first-child { margin-left: 0; }
 
+/* Data de lançamento */
+.chamada .data { margin: -.5rem 0 1.75rem; max-width: none; font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+.data strong { color: var(--ouro); display: block; font-size: 1.2em; }
+.falta { white-space: nowrap; }
+.contagem { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 2rem; }
+.contagem div { display: flex; flex-direction: column-reverse; min-width: 5.6rem; }
+.contagem dd { font: 700 clamp(2.6rem, 5vw, 4.2rem)/1 var(--texto); font-variant-numeric: tabular-nums; }
+.contagem dt { color: var(--lilas); }
+
+/* Semáforo */
+.reflexo { justify-self: end; width: 100%; max-width: 34rem; }
+.semaforo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5%; background: #0b0722; border-top: .6rem solid var(--violeta-claro); padding: 6% 5%; }
+.semaforo div { display: grid; gap: .6rem; }
+.semaforo i { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #3b1220 0 30%, #1d0a18 72%); box-shadow: inset 0 0 0 .22rem #000, inset 0 .5rem .6rem rgb(0 0 0 / .6); }
+.semaforo .acesa i { background: repeating-radial-gradient(circle, rgb(255 255 255 / .16) 0 1px, transparent 1px 5px), radial-gradient(circle at 50% 45%, #ffb09a, #ff2a1c 45%, #b8060c 80%); box-shadow: inset 0 0 0 .22rem #000, 0 0 2.2rem .3rem rgb(255 40 25 / .55); }
+.reflexo p { margin: 1.25rem 0; min-height: 3.1em; font-size: 1.2rem; }
+.treinar { width: 100%; padding: 1.1rem; font-weight: 700; font-size: 1.25rem; background: var(--gelo); color: var(--noite); touch-action: manipulation; user-select: none; }
+.treinar:hover { background: #fff; }
+.treinar:active { background: var(--lilas); }
+
+/* Ronco do motor */
+.brincar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 2rem; margin-top: 1.25rem; padding: 0 var(--margem); position: relative; }
+.acelera { position: relative; isolation: isolate; overflow: hidden; padding: .9rem 2rem; font-weight: 700; background: rgb(0 0 0 / .28); touch-action: none; user-select: none; -webkit-user-select: none; }
+.acelera i { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(255 255 255 / .16), rgb(255 255 255 / .42) 82%, #d3121a 82%); transform: scaleX(0); transform-origin: 0 50%; }
+.acelera:hover { background: rgb(0 0 0 / .4); }
+#pista-som { margin-top: .4rem; }
+
 @media (max-width: 60rem) {
   .trailer, .modos, .garagem-texto, .baixar-dentro { grid-template-columns: minmax(0, 1fr); }
   .trailer video, .trailer p { grid-column: 1; grid-row: auto; }
   .ficha { grid-template-columns: 1fr auto; }
   .sobre { grid-column: 1 / -1; }
+  .reflexo { justify-self: start; }
   .sobre p { min-height: 0; }
   .pistas-dentro { grid-template-columns: minmax(0, 1fr); padding-top: 24vw; }
   .pista-ficha { justify-self: stretch; }
@@ -153,12 +179,13 @@ footer a:first-child { margin-left: 0; }
 }
 @media (max-width: 40rem) {
   body { font-size: 1.0625rem; }
-  .topo { justify-content: space-between; gap: .25rem 1rem; }
+  .topo { justify-content: space-between; gap: .25rem .5rem; font-size: .95rem; }
   .abertura { min-height: 92svh; }
   .abertura::after { background: linear-gradient(0deg, rgb(21 12 61 / .9) 20%, rgb(21 12 61 / .15) 85%); }
   .modos dl { grid-template-columns: 1fr; gap: 1.5rem; }
   .ficha { grid-template-columns: 1fr; }
   .botao { padding: 1rem 1.75rem; font-size: 1.15rem; }
+  .contagem div { min-width: 4.2rem; }
   .palco canvas { width: 118%; max-width: none; margin-left: -9%; margin-top: -9vw; }
   .nome { height: 19vw; font-size: min(calc(108vw / var(--n, 6)), 19vw); }
   .pista-ficha { padding: 1rem; gap: 1rem; }

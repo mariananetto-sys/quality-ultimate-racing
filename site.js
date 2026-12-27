@@ -3,6 +3,72 @@ const $ = (id) => document.getElementById(id);
 const calmo = matchMedia("(prefers-reduced-motion: reduce)");
 const { carros, pistas } = window.DADOS;
 
+/* Lançamento. O download só aparece quando `liberado` virar true, e isso depende de autorização do dono do jogo: chegar a data não basta. */
+const LANCAMENTO = { dia: Date.parse("2026-12-30T00:00:00-03:00"), liberado: false, arquivo: "", tamanho: "" };
+{
+  const curto = document.querySelector("[data-falta]"), quadro = $("contagem"), estado = $("estado"), porta = $("porta");
+  const nome = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  let relogio;
+  function contar() {
+    const s = Math.floor((LANCAMENTO.dia - Date.now()) / 1000);
+    if (LANCAMENTO.liberado || s <= 0) {
+      clearInterval(relogio); quadro.hidden = true;
+      if (!LANCAMENTO.liberado && s < -86400) { curto.previousElementSibling.textContent = "Lançamento em breve."; $("t-lancamento").textContent = "A largada está chegando"; }
+      curto.textContent = LANCAMENTO.liberado ? "Já dá para baixar." : "Falta só abrir a pista.";
+      if (!LANCAMENTO.liberado) estado.textContent = "As luzes estão prontas, mas a pista ainda não abriu. O botão de baixar aparece aqui assim que a Quality: Studios der a largada. É de graça, para Windows, sem anúncio e sem cadastro.";
+      return;
+    }
+    const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+    curto.textContent = d ? `Faltam ${nome(d, "dia", "dias")} e ${nome(h, "hora", "horas")}.` : `Faltam ${nome(h, "hora", "horas")} e ${nome(m, "minuto", "minutos")}.`;
+    quadro.innerHTML = [[d, "dia", "dias"], [h, "hora", "horas"], [m, "minuto", "minutos"], [s % 60, "segundo", "segundos"]].map(([n, um, v]) => `<div><dt>${n === 1 ? um : v}</dt><dd>${String(n).padStart(2, "0")}</dd></div>`).join("");
+    quadro.hidden = false;
+  }
+  if (LANCAMENTO.liberado) {
+    $("t-lancamento").textContent = "Baixe e corra hoje";
+    estado.textContent = "De graça, sem anúncio e sem cadastro.";
+    porta.innerHTML = `<a class="botao grande" href="${LANCAMENTO.arquivo}"><span>Baixar para Windows</span></a><p class="peso">Arquivo .zip de ${LANCAMENTO.tamanho}. Extraia tudo e abra QualityUltimateRacing.exe. Se o Windows avisar que não conhece o jogo, clique em “Mais informações” e em “Executar assim mesmo”.</p>`;
+    porta.hidden = false;
+  }
+  relogio = setInterval(contar, 1000); contar();
+}
+
+/* Semáforo: cinco colunas acendem uma a uma, esperam um tempo que ninguém adivinha e apagam. */
+{
+  const luzes = $("semaforo"), fala = $("reflexo-fala"), botao = $("treinar");
+  luzes.innerHTML = "<div><i></i><i></i></div>".repeat(5);
+  const colunas = [...luzes.children];
+  let fase = "parado", espera = [], t0 = 0, melhor = 0;
+  try { melhor = +localStorage.getItem("qur-reflexo") || 0; } catch { /* modo privado */ }
+  const seg = (ms) => (ms / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + " s";
+  const depois = (ms, f) => espera.push(setTimeout(f, ms));
+  const limpar = () => { espera.forEach(clearTimeout); espera = []; colunas.forEach((c) => c.classList.remove("acesa")); };
+  function acender() {
+    limpar(); fase = "luzes"; botao.textContent = "Largar!"; fala.textContent = "Espere apagar."; Som.abrir(); Som.carregar("largada").catch(() => {});
+    colunas.forEach((c, i) => depois(700 + i * 800, () => { c.classList.add("acesa"); Som.toque("contagem", .35); }));
+    depois(700 + 4 * 800 + 700 + Math.random() * 2300, () => {
+      colunas.forEach((c) => c.classList.remove("acesa"));
+      requestAnimationFrame((t) => { t0 = t; fase = "vai"; });
+      depois(2500, () => { if (fase === "vai") { fase = "parado"; fala.textContent = "O grid inteiro já foi embora. Tente de novo."; botao.textContent = "Tentar de novo"; } });
+    });
+  }
+  function agir(ev) {
+    ev.preventDefault();
+    if (fase === "parado") return acender();
+    const ms = Math.round(ev.timeStamp - t0), queimou = fase === "luzes" || ms < 60;
+    limpar(); fase = "parado"; botao.textContent = "Tentar de novo";
+    if (queimou) { fala.textContent = "Queimou a largada! Só vale depois que as luzes apagam."; Som.toque("erro", .5); return; }
+    Som.toque("largada", .5);
+    const nota = ms < 200 ? "Largada de pole position." : ms < 260 ? "Ninguém te passa na primeira curva." : ms < 340 ? "Boa, dá para brigar pelo pódio." : ms < 450 ? "Largou no meio do pelotão." : "Os retrovisores estão vazios.";
+    const novo = !melhor || ms < melhor;
+    if (novo) { melhor = ms; try { localStorage.setItem("qur-reflexo", ms); } catch { /* modo privado */ } }
+    fala.textContent = `${seg(ms)}. ${nota} ` + (novo ? "É o seu melhor tempo." : `Seu melhor é ${seg(melhor)}.`);
+  }
+  botao.addEventListener("pointerdown", (ev) => { if (ev.button === 0) agir(ev); });
+  botao.addEventListener("keydown", (ev) => { if ((ev.key === " " || ev.key === "Enter") && !ev.repeat) agir(ev); });
+  botao.addEventListener("click", (ev) => { if (ev.detail === 0 && fase === "parado" && !ev.pointerType) agir(ev); });
+  if (melhor) fala.textContent += ` Seu melhor é ${seg(melhor)}.`;
+}
+
 /* Vídeo da abertura: só carrega para quem aceita movimento e não está economizando dados. */
 {
   const fundo = $("fundo"), parar = $("parar");
@@ -110,6 +176,7 @@ const { carros, pistas } = window.DADOS;
   let pedido = 0;
   async function escolher(carro, girar) {
     const meu = ++pedido;
+    if (atual !== carro) pisar(false);
     atual = carro;
     $("nome").textContent = carro.nome; $("nome").style.setProperty("--n", Math.max(carro.nome.length, 5));
     $("tipo").textContent = `${carro.tipo}, classe ${carro.classe}`;
@@ -146,6 +213,39 @@ const { carros, pistas } = window.DADOS;
     if (b) escolher(carros.find((c) => c.id === b.dataset.id), true);
   });
 
+  /* Ronco: o giro sobe enquanto a pessoa segura, bate no corte e volta para a marcha lenta. */
+  const pedal = $("acelera"), ponteiro = $("ponteiro");
+  let pisando = false, ronco = null, giro = 0, volta = 0;
+  function pisar(sim) {
+    if (sim === pisando) return;
+    pisando = sim; pedal.classList.toggle("pisando", sim);
+    if (!sim || ronco) return;
+    Som.parar();
+    const meu = ronco = {}, id = atual.id;
+    Som.motor(id, .6).then((m) => {
+      if (ronco !== meu) return m.calar(.05);
+      ronco = m; giro = m.lenta; let antes = performance.now(), quieto = 0, corte = 0;
+      const passo = (t) => {
+        const dt = Math.min(.05, (t - antes) / 1000); antes = t;
+        if (atual.id !== id) pisando = false;
+        if (pisando && giro > m.corte) corte = .055;
+        corte -= dt;
+        giro += pisando ? (corte > 0 ? -m.corte * 1.6 : (m.corte - giro * .55) * 2.3) * dt : (m.lenta - giro) * Math.min(1, dt * 2.6);
+        m.giro(Math.max(m.lenta, giro), pisando && corte <= 0 ? 1 : .25);
+        ponteiro.style.transform = `scaleX(${Math.max(0, Math.min(1, (giro - m.lenta) / (m.corte - m.lenta)))})`;
+        quieto = pisando ? 0 : quieto + dt;
+        if (quieto > 2.6 || atual.id !== id) { m.calar(.5); ronco = null; ponteiro.style.transform = "scaleX(0)"; return; }
+        volta = requestAnimationFrame(passo);
+      };
+      cancelAnimationFrame(volta); volta = requestAnimationFrame(passo);
+    }).catch(() => { ronco = null; pisar(false); });
+  }
+  pedal.addEventListener("pointerdown", (e) => { if (e.button === 0) { pedal.setPointerCapture(e.pointerId); pisar(true); } });
+  for (const n of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) pedal.addEventListener(n, () => pisar(false));
+  pedal.addEventListener("contextmenu", (e) => e.preventDefault());
+  pedal.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); pisar(true); } });
+  pedal.addEventListener("keyup", () => pisar(false));
+
   let x0 = null, a0 = 0, xAntes = 0, tAntes = 0, impulso = 0;
   tela.addEventListener("pointerdown", (e) => { cancelAnimationFrame(correndo); x0 = xAntes = e.clientX; a0 = angulo; tAntes = e.timeStamp; impulso = 0; tela.setPointerCapture(e.pointerId); $("dica").classList.add("sumiu"); });
   tela.addEventListener("pointermove", (e) => {
@@ -174,8 +274,16 @@ const { carros, pistas } = window.DADOS;
   const lista = $("pista-lista"), foto = $("pista-foto"), linha = $("tracado");
   lista.innerHTML = pistas.map((p, i) => `<button type="button" role="tab" id="aba-${p.id}" aria-controls="pista-ficha" aria-selected="false" tabindex="-1" data-i="${i}">${p.nome}</button>`).join("");
   const abas = [...lista.children], fotos = new Map();
+  const MUSICAS = { sunset_coast: "coast", neon_city: "neon", mountain_pass: "mountain", sakura_valley: "sakura", red_canyon: "desert", aurora_fjord: "snow", copacabana: "rio", volcano_island: "volcano" };
+  const ouvir = $("pista-som");
+  let aberta = 0;
+  const rotulo = (sim) => { ouvir.setAttribute("aria-pressed", sim); ouvir.textContent = sim ? "Parar a música" : "Ouvir a música da pista"; };
+  const cantar = () => { Som.musica(MUSICAS[pistas[aberta].id], .6, () => rotulo(false)); rotulo(true); };
+  ouvir.onclick = () => (ouvir.getAttribute("aria-pressed") === "true" ? Som.parar() : cantar());
   function mostrar(i, animar) {
-    const p = pistas[i];
+    const p = pistas[i], soava = ouvir.getAttribute("aria-pressed") === "true" && aberta !== i;
+    aberta = i;
+    if (soava) cantar();
     abas.forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
     $("pista-ficha").setAttribute("aria-labelledby", `aba-${p.id}`);
     $("pista-texto").textContent = p.texto;

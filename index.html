@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quality: Ultimate Racing, lançamento em 30 de dezembro</title>
-<meta name="description" content="Corrida arcade grátis para Windows, com 18 carros e 8 pistas: do calçadão de Copacabana à cratera de um vulcão em erupção.">
+<meta name="description" content="Corrida arcade grátis para Windows, com 18 carros e 8 pistas. Lançamento em 30 de dezembro.">
 <meta name="theme-color" content="#2b1d70">
 <link rel="canonical" href="https://quality-ultimate-racing.vercel.app/">
 <meta property="og:type" content="website">
@@ -29,13 +29,14 @@
     <a href="#trailer">Trailer</a>
     <a href="#garagem">Carros</a>
     <a href="#pistas">Pistas</a>
-    <a href="#baixar">Lançamento</a>
+    <a href="#lancamento">Lançamento</a>
   </nav>
   <div class="chamada">
     <h1><img src="img/logo.webp" width="900" height="982" alt="Quality: Ultimate Racing" fetchpriority="high"></h1>
     <p>Largue no calçadão de Copacabana, atravesse a aurora no gelo e fuja da lava na última volta.</p>
+    <p class="data"><strong>Lançamento em 30 de dezembro.</strong> <span class="falta" data-falta></span></p>
     <div class="acoes">
-      <p><strong>Lançamento em 30 de dezembro.</strong> O jogo ainda não está disponível para baixar.</p>
+      <a class="botao" href="#trailer"><span>Ver o trailer</span></a>
       <button class="parar" id="parar" type="button" hidden>Pausar vídeo</button>
     </div>
   </div>
@@ -45,7 +46,7 @@
   <section class="trailer" id="trailer" aria-labelledby="t-trailer">
     <h2 id="t-trailer">Veja o jogo correndo</h2>
     <video controls playsinline preload="none" poster="img/trailer.jpg" width="1920" height="1080">
-      <source src="img/trailer-2.mp4" type="video/mp4">
+      <source src="img/trailer-3.mp4" type="video/mp4">
     </video>
     <p>Todas as cenas foram gravadas no próprio jogo.</p>
   </section>
@@ -59,6 +60,9 @@
       <p class="nome" id="nome" aria-live="polite">SPECTRA LM</p>
       <canvas id="carro" width="1200" height="600" tabindex="0" role="slider" aria-label="Girar o carro" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" aria-valuetext="0 graus"></canvas>
       <p class="dica" id="dica">Arraste para girar</p>
+    </div>
+    <div class="brincar">
+      <button type="button" class="acelera" id="acelera"><span>Segure para acelerar</span><i id="ponteiro"></i></button>
     </div>
     <div class="ficha">
       <div class="sobre">
@@ -82,6 +86,7 @@
         <div>
           <p id="pista-texto"></p>
           <p class="km" id="pista-km"></p>
+          <button type="button" class="parar" id="pista-som" aria-pressed="false">Ouvir a música da pista</button>
         </div>
       </div>
     </div>
@@ -107,12 +112,18 @@
     </dl>
   </section>
 
-  <section class="baixar" id="baixar" aria-labelledby="t-baixar">
+  <section class="baixar" id="lancamento" aria-labelledby="t-lancamento">
     <div class="baixar-dentro">
       <div class="baixar-principal">
-        <h2 id="t-baixar">A largada é dia 30 de dezembro</h2>
-        <p>De graça, sem anúncio e sem cadastro.</p>
-        <p><strong>Lançamento em 30 de dezembro.</strong> O jogo ainda não está disponível para baixar.</p>
+        <h2 id="t-lancamento">A largada é dia 30 de dezembro</h2>
+        <p id="estado">O jogo ainda não está disponível para baixar. Quando sair, é de graça, para Windows, sem anúncio e sem cadastro.</p>
+        <dl class="contagem" id="contagem" hidden></dl>
+        <div id="porta" hidden></div>
+      </div>
+      <div class="reflexo">
+        <div class="semaforo" id="semaforo" aria-hidden="true"></div>
+        <p id="reflexo-fala" role="status">Treine a sua largada: quando as luzes apagarem, clique.</p>
+        <button type="button" class="treinar" id="treinar">Acender as luzes</button>
       </div>
       <div class="requisitos">
         <h3>Seu computador precisa de</h3>
@@ -148,6 +159,7 @@
   <p><a href="creditos.txt">Créditos</a> <a href="https://quality-cities.vercel.app">Conheça também Quality: Cities</a></p>
 </footer>
 <script src="dados.js" defer></script>
+<script src="som.js" defer></script>
 <script src="site.js" defer></script>
 </body>
 </html>
