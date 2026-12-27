@@ -1,0 +1,122 @@
+CRÉDITOS DE QUALITY: ULTIMATE RACING
+
+Todo o material de terceiros está em CC0 1.0 (domínio público: https://creativecommons.org/publicdomain/zero/1.0/).
+Obrigado a quem gravou, simulou e modelou. O que não aparece aqui foi feito para o jogo.
+
+== EFEITOS SONOROS, INTERFACE E AMBIENTES
+Entram só trechos recortados, limpos e misturados por tools/audio/ (recordings.py, effects.py, interface.py, ambience.py).
+Os avisos da corrida usam os mesmos instrumentos das músicas.
+Freesound (arquivo de origem no gerador | nome | autor | endereço)
+- ambiente_22033 | big_lightning_with_dc_spike_reverse.wav | Ionizing | https://freesound.org/s/22033/
+- ambiente_2689 | th_loud.wav | Pingel | https://freesound.org/s/2689/
+- ambiente_361487 | Wind Whipping By.wav | FunWithSound | https://freesound.org/s/361487/
+- ambiente_399822 | Cars passing in a rainy street.WAV | BonnyOrbit | https://freesound.org/s/399822/
+- ambiente_531015 | Ocean Waves.wav | Noted451 | https://freesound.org/s/531015/
+- ambiente_734931 | River - Light stream, daytime | Vrymaa | https://freesound.org/s/734931/
+- ambiente_81727 | Silencyo_FOREST_DAY_Wind_through_trees_frogs_birds_distant_voices.aif | silencyo | https://freesound.org/s/81727/
+- baque_483191 | R09-01-Metal Door Slam.wav | craigsmith | https://freesound.org/s/483191/
+- baque_522332 | cardoor-slam.wav | cyoung510 | https://freesound.org/s/522332/
+- baque_632144 | Closing a car door - Saab 9-5 | Urkki69 | https://freesound.org/s/632144/
+- batida_151624 | Clank Car Crash Collision | qubodup | https://freesound.org/s/151624/
+- batida_237375 | Car Crash | squareal | https://freesound.org/s/237375/
+- batida_332056 | Fast Collision | qubodup | https://freesound.org/s/332056/
+- batida_592388 | Car Crash (with Glass) | magnuswaker | https://freesound.org/s/592388/
+- batida_675850 | S37-27 Various side swipes and metallic crashes; fire or steam.wav | craigsmith | https://freesound.org/s/675850/
+- batida_675912 | S37-09 Car in and around corner with skids hits metal.wav | craigsmith | https://freesound.org/s/675912/
+- batida_703248 | Fall debris (crash) | xkeril | https://freesound.org/s/703248/
+- cascalho_251661 | Tires on Gravel Road 1 | OBXJohn | https://freesound.org/s/251661/
+- cascalho_251662 | Tires on Gravel Road 2 | OBXJohn | https://freesound.org/s/251662/
+- escape_140384 | Gilera Runner 2007 revs backfire cold idle | lovretta | https://freesound.org/s/140384/
+- escape_659544 | Turbo Spooling and Blow Off.WAV | EwanPenman11 | https://freesound.org/s/659544/
+- escape_797835 | Car Antilag (No cleanup, 32float) | modusmogulus | https://freesound.org/s/797835/
+- gas_131934 | Slips air release v1 | mcpable | https://freesound.org/s/131934/
+- gas_136462 | Train air release between cars - hit.wav | Singular_Estudio | https://freesound.org/s/136462/
+- gas_244229 | Gas Torch Light | SyntaxSeed | https://freesound.org/s/244229/
+- gas_244230 | Gas Torch Burn | SyntaxSeed | https://freesound.org/s/244230/
+- gas_387924 | Fire -massive no cracking.wav | Aegersum | https://freesound.org/s/387924/
+- gas_404333 | Nitro Activation | strexet | https://freesound.org/s/404333/
+- gas_477846 | short-gas-leak.wav | Astounded | https://freesound.org/s/477846/
+- metal_262516 | Metal Sheet Hit | Stereo Surgeon | https://freesound.org/s/262516/
+- metal_321482 | Metal Hit 2  | dslrguide | https://freesound.org/s/321482/
+- metal_492177 | Metal Sheet Hit | dmitryleeo | https://freesound.org/s/492177/
+- metal_73198 | Hubcap1.wav | snardin42 | https://freesound.org/s/73198/
+- pneu_481699 | R04-05-Car with Tires Squealing.wav | craigsmith | https://freesound.org/s/481699/
+- pneu_614627 | screeching tyres / tires | johnnydekk | https://freesound.org/s/614627/
+- pneu_71738 | Chrysler LHS tire squeal 03 (04-25-2009).wav | audible-edge | https://freesound.org/s/71738/
+- pneu_71739 | Chrysler LHS tire squeal 04 (04-25-2009).wav | audible-edge | https://freesound.org/s/71739/
+- pneu_76804 | AE0090 Volvo 740 GLE handbrake turn 01.flac | audible-edge | https://freesound.org/s/76804/
+- pneu_76806 | AE0092 Volvo 740 GLE handbrake turn 03.flac | audible-edge | https://freesound.org/s/76806/
+- raspar_147069 | METAL Screech  | metrostock99 | https://freesound.org/s/147069/
+- raspar_166118 | Metal & concrete.wav | deleted_user_2104797 | https://freesound.org/s/166118/
+- raspar_565488 | Drag Metal/Wood/Concrete Loop | Jakegwizdak | https://freesound.org/s/565488/
+- raspar_740448 | dragging metal chair across concrete floor, indoors 3 | FOSSarts | https://freesound.org/s/740448/
+- torcida_130568 | RoaringCrowd.wav | benfree | https://freesound.org/s/130568/
+- torcida_480725 | R08-24-Large Crowd Screaming and Whistling.wav | craigsmith | https://freesound.org/s/480725/
+- torcida_678541 | AF Crowd Cheer  Natural Ending.wav | mglennsound | https://freesound.org/s/678541/
+- torcida_678542 | AF Crowd Cheer Clapping LOOP.wav | mglennsound | https://freesound.org/s/678542/
+- torcida_829453 | CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction Excited 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli | itmightgetloud | https://freesound.org/s/829453/
+- torcida_829455 | CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction Goal 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli | itmightgetloud | https://freesound.org/s/829455/
+- ui_221515 | service bell ring | AlaskaRobotics | https://freesound.org/s/221515/
+- ui_330828 | Door Handle Click .wav | MarcusGraham325 | https://freesound.org/s/330828/
+- ui_336580 | coins - in cloth 09.wav | Anthousai | https://freesound.org/s/336580/
+- ui_378085 | mechanical key hard.wav | bigmonmulgrew | https://freesound.org/s/378085/
+- ui_383348 | Buckling Unbuckling Car Truck Vehicle Seat Belt Sound Effect | deleted_user_7146007 | https://freesound.org/s/383348/
+- ui_397595 | Latch Clicks 2 | Nightflame | https://freesound.org/s/397595/
+- ui_407429 | zippoclose.wav | DeezSoundzTho | https://freesound.org/s/407429/
+- ui_413851 | Light Switch - Plastic - Turning On and Off | jaegrover | https://freesound.org/s/413851/
+- ui_466716 | 1 Inch Impact Gun.wav | dudebrobrodude | https://freesound.org/s/466716/
+- ui_477953 | Overhead_Projector_Button_On_Off.wav | Duesenbert | https://freesound.org/s/477953/
+- ui_542568 | cash register.wav | sidequesting | https://freesound.org/s/542568/
+- ui_545521 | briefcase latch open close click.wav | rsellick | https://freesound.org/s/545521/
+- ui_570184 | mechanical click.wav | sodaderz | https://freesound.org/s/570184/
+- ui_616628 | Socket wrench.wav | Loinnats | https://freesound.org/s/616628/
+- ui_699521 | Coin_Drop_26 | Valenspire | https://freesound.org/s/699521/
+- ui_766640 | Keyboard_Tactile_9 | StavSounds | https://freesound.org/s/766640/
+- ui_828802 | Paper Page Flip | OnlyOz | https://freesound.org/s/828802/
+
+Trem de Red Canyon (tools/audio/train.py)
+- trem/buzina_p5 | Nathan P5.ogg | HarveyHenkelmann | https://commons.wikimedia.org/wiki/File:Nathan_P5.ogg
+- trem/deserto | Train passing by in the Wirikuta Desert (Mexico, SLP) | felix.blume | https://freesound.org/s/166086/
+
+== MÚSICAS
+No jogo entram só as músicas prontas, tocadas por tools/audio/ (samples.py, players.py, music.py); nenhuma amostra vai junto.
+As composições são originais de Quality: Ultimate Racing.
+
+- Virtuosity Drums (bumbo, caixa, chimbal, tons, pratos, chocalho, pandeiro, cabaça, tumba): https://github.com/sfzinstruments/virtuosity_drums
+- Karoryfer Samples, Growlybass (baixo elétrico): https://github.com/sfzinstruments/karoryfer.growlybass
+- Karoryfer Samples, Emilyguitar (guitarra): https://github.com/sfzinstruments/karoryfer.emilyguitar
+
+Só em Copacabana, todas CC0:
+- Virtuosity Drums (agogô, cuíca e apito): endereço acima
+- FreePats, Spanish Classical Guitar (violão): https://github.com/freepats/spanish-classical-guitar
+- Versilian Community Sample Library, Strumstick (cordas de aço no papel do cavaquinho): https://github.com/sgossner/VCSL
+- X Surdo 4Bar D.aiff (surdo aberto e abafado), de plotzki: https://freesound.org/s/36127/
+- AKG 414 Surdo Processed.wav (surdo), de igorfiche01: https://freesound.org/s/394583/
+- tamborim.wav (tamborim), de Renato_Oliveira: https://freesound.org/s/253472/
+- tamborim B collection (segundo tamborim), de MeanRaccoon: https://freesound.org/s/844754/
+- pandeiro A collection (pandeiro), de MeanRaccoon: https://freesound.org/s/844751/
+- repinique-rimshot.flac (repique, aro), de BeppeB: https://freesound.org/s/329749/
+- repinique-head.flac (repique, baqueta), de BeppeB: https://freesound.org/s/329750/
+- repinique-hand.flac (repique, mão), de BeppeB: https://freesound.org/s/329751/
+- Ganzá de arroz.wav (ganzá), de Ilson_Junior: https://freesound.org/s/609774/
+
+== EFEITOS VISUAIS
+Folhas de animação de simulações reais, "VFX Image Sequences & Flipbooks", Unity Labs Paris.
+Licença: CC0 (domínio público).
+Endereço de cada uma: https://unity3d.com/files/labs/downloads/vfx/assets01/<nome>/<nome>-flipbooks.zip
+
+  WispySmoke01, WispySmoke03   -> assets/textures/fx_smoke.png     (fumaça de pneu e spray)
+  Explosion01-nofire           -> assets/textures/fx_burst.png     (poeira e batida)
+  Flame02, Flame03             -> assets/textures/fx_flame.png     (jato do nitro e do escapamento)
+  FireBall01, FireBall03       -> assets/textures/fx_fireball.png  (estouro do escapamento)
+
+Processadas por tools/efeitos/gerar_texturas.py: recorte, redução, luz por lados e junção em folhas.
+assets/textures/fx_rubber.png (falhas da borracha no chão) é gerada pelo mesmo script, sem fonte externa.
+
+== PÚBLICO DAS ARQUIBANCADAS
+Universal Base Characters [Standard]
+  Autor: Quaternius - https://quaternius.com
+  Licença: CC0 1.0 (domínio público) - https://creativecommons.org/publicdomain/zero/1.0/
+  Uso: rostos, cabeças, mãos, cabelos, barba e contornos do corpo de um homem e uma mulher,
+       reduzidos e remontados por tools/generate_crowd.py em assets/crowd.
+  Roupas, bonés, gestos, estampas e expressões são próprios do jogo.

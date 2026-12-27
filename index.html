@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality: Ultimate Racing, corrida arcade grátis para Windows</title>
+<meta name="description" content="Corrida arcade grátis para Windows, com 18 carros e 8 pistas: do calçadão de Copacabana à cratera de um vulcão em erupção.">
+<meta name="theme-color" content="#2b1d70">
+<link rel="canonical" href="https://quality-ultimate-racing.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quality: Ultimate Racing">
+<meta property="og:description" content="18 carros, 8 pistas e um vulcão no fim da reta. Baixe grátis para Windows.">
+<meta property="og:url" content="https://quality-ultimate-racing.vercel.app/">
+<meta property="og:image" content="https://quality-ultimate-racing.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="preload" href="f/ultimate-q.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="abertura">
+  <video class="fundo" id="fundo" muted loop playsinline preload="none" poster="img/fundo.jpg" aria-hidden="true" tabindex="-1" data-src="img/fundo.mp4"></video>
+  <nav class="topo" aria-label="Seções">
+    <a href="#trailer">Trailer</a>
+    <a href="#garagem">Carros</a>
+    <a href="#pistas">Pistas</a>
+    <a href="#baixar">Baixar</a>
+  </nav>
+  <div class="chamada">
+    <h1><img src="img/logo.webp" width="900" height="982" alt="Quality: Ultimate Racing" fetchpriority="high"></h1>
+    <p>Largue no calçadão de Copacabana, atravesse a aurora no gelo e fuja da lava na última volta.</p>
+    <div class="acoes">
+      <a class="botao" data-baixar href="https://github.com/mariananetto-sys/quality-ultimate-racing/releases/latest/download/QualityUltimateRacing.zip"><span>Baixar grátis para Windows</span></a>
+      <button class="parar" id="parar" type="button" hidden>Pausar vídeo</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="trailer" id="trailer" aria-labelledby="t-trailer">
+    <h2 id="t-trailer">Veja o jogo correndo</h2>
+    <video controls playsinline preload="none" poster="img/trailer.jpg" width="1920" height="1080">
+      <source src="img/trailer.mp4" type="video/mp4">
+    </video>
+    <p>Todas as cenas foram gravadas no próprio jogo.</p>
+  </section>
+
+  <section class="garagem" id="garagem" aria-labelledby="t-garagem">
+    <div class="garagem-texto">
+      <h2 id="t-garagem">Escolha um carro, gire e pinte</h2>
+      <p>São 18, do roadster de uma tonelada ao conceito que passa de 390 km/h. Aqui você experimenta. No jogo, eles são seus.</p>
+    </div>
+    <div class="palco">
+      <p class="nome" id="nome" aria-live="polite">SPECTRA LM</p>
+      <canvas id="carro" width="1200" height="600" tabindex="0" role="slider" aria-label="Girar o carro" aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" aria-valuetext="0 graus"></canvas>
+      <p class="dica" id="dica">Arraste para girar</p>
+    </div>
+    <div class="ficha">
+      <div class="sobre">
+        <h3 id="tipo"></h3>
+        <p id="texto"></p>
+        <p class="como" id="como"></p>
+      </div>
+      <dl id="numeros"></dl>
+      <fieldset class="tintas" id="tintas"><legend>Pintura</legend></fieldset>
+    </div>
+    <div class="fila" id="fila" role="group" aria-label="Carros"></div>
+  </section>
+
+  <section class="pistas" id="pistas" aria-labelledby="t-pistas">
+    <div class="pista-foto" id="pista-foto"></div>
+    <div class="pistas-dentro">
+      <h2 id="t-pistas">Oito pistas, nenhuma parecida</h2>
+      <div class="pista-lista" id="pista-lista" role="tablist" aria-label="Pistas" aria-orientation="vertical"></div>
+      <div class="pista-ficha" id="pista-ficha" role="tabpanel" tabindex="0">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path id="tracado-sombra"/><path id="tracado"/></svg>
+        <div>
+          <p id="pista-texto"></p>
+          <p class="km" id="pista-km"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cenas" aria-labelledby="t-cenas">
+    <div class="cenas-texto">
+      <h2 id="t-cenas">A pista também reage</h2>
+      <p>No meio da corrida, o cenário entra em cena. Você continua no volante e volta a acelerar do outro lado.</p>
+    </div>
+    <ul class="tiras" id="tiras" tabindex="0" aria-label="Cenas do jogo"></ul>
+  </section>
+
+  <section class="modos" aria-labelledby="t-modos">
+    <h2 id="t-modos">O que fazer com tudo isso</h2>
+    <dl>
+      <div><dt>Campeonato</dt><dd>12 copas, de três a seis provas. Duas delas dão um carro ao campeão.</dd></div>
+      <div><dt>Corrida rápida</dt><dd>Escolha a pista, o carro e quantas voltas, e largue.</dd></div>
+      <div><dt>Drift</dt><dd>Aqui a chegada não importa. Vale o ângulo e quanto tempo você segura.</dd></div>
+      <div><dt>Contra o relógio</dt><dd>Você contra a sua melhor volta.</dd></div>
+      <div><dt>Treino</dt><dd>A pista só para você, sem pressa.</dd></div>
+      <div><dt>Oficina</dt><dd>Melhore motor, pneus e freios, troque pintura e rodas e cumpra contratos por dinheiro.</dd></div>
+    </dl>
+  </section>
+
+  <section class="baixar" id="baixar" aria-labelledby="t-baixar">
+    <div class="baixar-dentro">
+      <div class="baixar-principal">
+        <h2 id="t-baixar">Baixe e corra hoje</h2>
+        <p>De graça, sem anúncio e sem cadastro.</p>
+        <a class="botao grande" data-baixar href="https://github.com/mariananetto-sys/quality-ultimate-racing/releases/latest/download/QualityUltimateRacing.zip"><span>Baixar grátis para Windows</span></a>
+        <p class="peso">Arquivo .zip de <span id="tamanho">271 MB</span>. <a href="https://github.com/mariananetto-sys/quality-ultimate-racing/releases">Ver todas as versões</a></p>
+      </div>
+      <ol class="passos">
+        <li><strong>Extraia o .zip.</strong> Clique com o botão direito no arquivo e escolha “Extrair tudo”.</li>
+        <li><strong>Abra QualityUltimateRacing.exe.</strong> Não precisa instalar nada.</li>
+        <li><strong>Se o Windows avisar, libere.</strong> O jogo não tem assinatura digital, por isso aparece “O Windows protegeu o computador”. Clique em “Mais informações” e em “Executar assim mesmo”. Faça isso só com o arquivo baixado daqui.</li>
+      </ol>
+      <div class="requisitos">
+        <h3>Seu computador precisa de</h3>
+        <ul>
+          <li>Windows 10 ou 11, de 64 bits</li>
+          <li>Placa de vídeo com Vulkan. Testamos em uma GTX 1650, em 1920 x 1080</li>
+          <li>Teclado ou controle de Xbox ou PlayStation</li>
+        </ul>
+        <details>
+          <summary>Ver os controles</summary>
+          <div class="rolar"><table>
+            <thead><tr><th scope="col">Ação</th><th scope="col">Teclado</th><th scope="col">Xbox</th><th scope="col">PlayStation</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Acelerar</th><td>W ou ↑</td><td>RT</td><td>R2</td></tr>
+              <tr><th scope="row">Frear e dar ré</th><td>S ou ↓</td><td>LT</td><td>L2</td></tr>
+              <tr><th scope="row">Virar</th><td>A e D ou setas</td><td>Analógico</td><td>Analógico</td></tr>
+              <tr><th scope="row">Freio de mão</th><td>Espaço</td><td>A</td><td>X</td></tr>
+              <tr><th scope="row">Nitro</th><td>Shift</td><td>B ou RB</td><td>Círculo ou R1</td></tr>
+              <tr><th scope="row">Trocar câmera</th><td>C</td><td>Y</td><td>Triângulo</td></tr>
+              <tr><th scope="row">Olhar para trás</th><td>V</td><td>LB</td><td>L1</td></tr>
+              <tr><th scope="row">Recuperar o carro</th><td>R</td><td>View</td><td>Create</td></tr>
+              <tr><th scope="row">Pausar</th><td>Esc</td><td>Menu</td><td>Options</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Um jogo Quality: Studios. © 2026</p>
+  <p><a href="creditos.txt">Créditos</a> <a href="https://quality-cities.vercel.app">Conheça também Quality: Cities</a></p>
+</footer>
+<script src="dados.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
