@@ -1,6 +1,6 @@
 # Quality: Ultimate Racing
 
-Corrida arcade para Windows e Android, da Quality: Studios. São 18 carros, 8 pistas e 12 copas.
+Corrida arcade para Windows e Android, da Quality: Studios. São 18 carros, 8 pistas, 12 copas e corridas online.
 
 - Site: https://quality-ultimate-racing.vercel.app
 - Baixar: https://github.com/mariananetto-sys/quality-ultimate-racing/releases/latest
