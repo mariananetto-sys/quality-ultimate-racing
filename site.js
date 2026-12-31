@@ -3,34 +3,8 @@ const $ = (id) => document.getElementById(id);
 const calmo = matchMedia("(prefers-reduced-motion: reduce)");
 const { carros, pistas } = window.DADOS;
 
-/* Lançamento. O download só aparece quando `liberado` virar true, e isso depende de autorização do dono do jogo: chegar a data não basta. */
-const LANCAMENTO = { dia: Date.parse("2026-12-30T00:00:00-03:00"), liberado: false, arquivo: "", tamanho: "" };
-{
-  const curto = document.querySelector("[data-falta]"), quadro = $("contagem"), estado = $("estado"), porta = $("porta");
-  const nome = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
-  let relogio;
-  function contar() {
-    const s = Math.floor((LANCAMENTO.dia - Date.now()) / 1000);
-    if (LANCAMENTO.liberado || s <= 0) {
-      clearInterval(relogio); quadro.hidden = true;
-      if (!LANCAMENTO.liberado && s < -86400) { curto.previousElementSibling.textContent = "Lançamento em breve."; $("t-lancamento").textContent = "A largada está chegando"; }
-      curto.textContent = LANCAMENTO.liberado ? "Já dá para baixar." : "Falta só abrir a pista.";
-      if (!LANCAMENTO.liberado) estado.textContent = "As luzes estão prontas, mas a pista ainda não abriu. O botão de baixar aparece aqui assim que a Quality: Studios der a largada. É de graça, para Windows, sem anúncio e sem cadastro.";
-      return;
-    }
-    const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
-    curto.textContent = d ? `Faltam ${nome(d, "dia", "dias")} e ${nome(h, "hora", "horas")}.` : `Faltam ${nome(h, "hora", "horas")} e ${nome(m, "minuto", "minutos")}.`;
-    quadro.innerHTML = [[d, "dia", "dias"], [h, "hora", "horas"], [m, "minuto", "minutos"], [s % 60, "segundo", "segundos"]].map(([n, um, v]) => `<div><dt>${n === 1 ? um : v}</dt><dd>${String(n).padStart(2, "0")}</dd></div>`).join("");
-    quadro.hidden = false;
-  }
-  if (LANCAMENTO.liberado) {
-    $("t-lancamento").textContent = "Baixe e corra hoje";
-    estado.textContent = "De graça, sem anúncio e sem cadastro.";
-    porta.innerHTML = `<a class="botao grande" href="${LANCAMENTO.arquivo}"><span>Baixar para Windows</span></a><p class="peso">Arquivo .zip de ${LANCAMENTO.tamanho}. Extraia tudo e abra QualityUltimateRacing.exe. Se o Windows avisar que não conhece o jogo, clique em “Mais informações” e em “Executar assim mesmo”.</p>`;
-    porta.hidden = false;
-  }
-  relogio = setInterval(contar, 1000); contar();
-}
+/* No celular Android, a versão dele vem primeiro. */
+if (/Android/i.test(navigator.userAgent)) $("versoes").prepend($("versao-android"));
 
 /* Semáforo: cinco colunas acendem uma a uma, esperam um tempo que ninguém adivinha e apagam. */
 {

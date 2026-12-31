@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quality: Ultimate Racing, lançamento em 30 de dezembro</title>
-<meta name="description" content="Corrida arcade grátis para Windows, com 18 carros e 8 pistas. Lançamento em 30 de dezembro.">
+<title>Quality: Ultimate Racing, corrida grátis para Windows e Android</title>
+<meta name="description" content="Corrida arcade grátis para Windows e Android, com 18 carros e 8 pistas. Já disponível para baixar.">
 <meta name="theme-color" content="#2b1d70">
 <link rel="canonical" href="https://quality-ultimate-racing.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Quality: Ultimate Racing">
-<meta property="og:description" content="18 carros, 8 pistas e um vulcão no fim da reta. Lançamento em 30 de dezembro.">
+<meta property="og:description" content="18 carros, 8 pistas e um vulcão no fim da reta. Grátis para Windows e Android.">
 <meta property="og:url" content="https://quality-ultimate-racing.vercel.app/">
 <meta property="og:image" content="https://quality-ultimate-racing.vercel.app/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,14 +29,15 @@
     <a href="#trailer">Trailer</a>
     <a href="#garagem">Carros</a>
     <a href="#pistas">Pistas</a>
-    <a href="#lancamento">Lançamento</a>
+    <a href="#baixar">Baixar</a>
   </nav>
   <div class="chamada">
     <h1><img src="img/logo.webp" width="900" height="982" alt="Quality: Ultimate Racing" fetchpriority="high"></h1>
     <p>Largue no calçadão de Copacabana, atravesse a aurora no gelo e fuja da lava na última volta.</p>
-    <p class="data"><strong>Lançamento em 30 de dezembro.</strong> <span class="falta" data-falta></span></p>
+    <p class="data"><strong>Já disponível para Windows e Android.</strong> De graça, sem anúncio e sem cadastro.</p>
     <div class="acoes">
-      <a class="botao" href="#trailer"><span>Ver o trailer</span></a>
+      <a class="botao" href="#baixar"><span>Baixar o jogo</span></a>
+      <a class="parar" href="#trailer">Ver o vídeo</a>
       <button class="parar" id="parar" type="button" hidden>Pausar vídeo</button>
     </div>
   </div>
@@ -112,13 +113,21 @@
     </dl>
   </section>
 
-  <section class="baixar" id="lancamento" aria-labelledby="t-lancamento">
+  <section class="baixar" id="baixar" aria-labelledby="t-baixar">
     <div class="baixar-dentro">
       <div class="baixar-principal">
-        <h2 id="t-lancamento">A largada é dia 30 de dezembro</h2>
-        <p id="estado">O jogo ainda não está disponível para baixar. Quando sair, é de graça, para Windows, sem anúncio e sem cadastro.</p>
-        <dl class="contagem" id="contagem" hidden></dl>
-        <div id="porta" hidden></div>
+        <h2 id="t-baixar">Baixe e corra hoje</h2>
+        <p>De graça, sem anúncio e sem cadastro.</p>
+        <div class="versoes" id="versoes">
+          <div class="versao">
+            <a class="botao grande" href="https://github.com/mariananetto-sys/quality-ultimate-racing/releases/download/v1.0/QualityUltimateRacing.zip"><span>Baixar para Windows</span></a>
+            <p class="peso">Arquivo .zip de 252,6 MB. Extraia tudo e abra QualityUltimateRacing.exe. Se o Windows avisar que não conhece o jogo, clique em “Mais informações” e em “Executar assim mesmo”.</p>
+          </div>
+          <div class="versao" id="versao-android">
+            <a class="botao grande" href="https://github.com/mariananetto-sys/quality-ultimate-racing/releases/download/v1.0/QualityUltimateRacing.apk"><span>Baixar para Android</span></a>
+            <p class="peso">Arquivo .apk de 198,1 MB. Abra o arquivo baixado e permita a instalação quando o celular pedir: ele avisa porque o jogo não vem da Play Store. A primeira corrida demora mais para carregar, só daquela vez.</p>
+          </div>
+        </div>
       </div>
       <div class="reflexo">
         <div class="semaforo" id="semaforo" aria-hidden="true"></div>
@@ -126,14 +135,26 @@
         <button type="button" class="treinar" id="treinar">Acender as luzes</button>
       </div>
       <div class="requisitos">
+        <div class="aparelhos">
+        <div>
         <h3>Seu computador precisa de</h3>
         <ul>
           <li>Windows 10 ou 11, de 64 bits</li>
           <li>Placa de vídeo com Vulkan. Testamos em uma GTX 1650, em 1920 x 1080</li>
           <li>Teclado ou controle de Xbox ou PlayStation</li>
         </ul>
+        </div>
+        <div>
+        <h3>Seu celular precisa de</h3>
+        <ul>
+          <li>Android 7 ou mais novo, com processador de 64 bits</li>
+          <li>4 GB de memória, de preferência. Testamos em um moto g67, a 30 quadros por segundo</li>
+          <li>Uns 500 MB livres para baixar e instalar</li>
+        </ul>
+        </div>
+        </div>
         <details>
-          <summary>Ver os controles</summary>
+          <summary>Ver os controles do computador</summary>
           <div class="rolar"><table>
             <thead><tr><th scope="col">Ação</th><th scope="col">Teclado</th><th scope="col">Xbox</th><th scope="col">PlayStation</th></tr></thead>
             <tbody>

@@ -1,9 +1,9 @@
 # Quality: Ultimate Racing
 
-Corrida arcade para Windows, da Quality: Studios. São 18 carros, 8 pistas e 12 copas.
+Corrida arcade para Windows e Android, da Quality: Studios. São 18 carros, 8 pistas e 12 copas.
 
 - Site: https://quality-ultimate-racing.vercel.app
-- Lançamento: 30 de dezembro de 2026. Ainda não há versão para baixar.
+- Baixar: https://github.com/mariananetto-sys/quality-ultimate-racing/releases/latest
 
 Este repositório guarda o site. O código do jogo não está aqui.
 

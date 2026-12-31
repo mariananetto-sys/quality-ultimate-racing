@@ -126,6 +126,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .baixar-dentro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem clamp(2rem, 6vw, 6rem); }
 .baixar-principal p { margin: 1rem 0 2rem; font-size: 1.25rem; }
 .baixar-principal .peso { font-size: 1.05rem; color: var(--lilas); margin: 1.75rem 0 0; }
+.versoes { display: grid; gap: 2.5rem; }
+.versao .botao { min-width: 19rem; text-align: center; }
+.aparelhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 clamp(2rem, 6vw, 6rem); }
 #porta { margin-top: 2rem; }
 .requisitos { grid-column: 1 / -1; border-top: 2px solid var(--violeta-claro); padding-top: 2rem; }
 .requisitos ul { padding-left: 1.2rem; margin: .75rem 0 1.5rem; }
@@ -142,11 +145,6 @@ footer a:first-child { margin-left: 0; }
 /* Data de lançamento */
 .chamada .data { margin: -.5rem 0 1.75rem; max-width: none; font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
 .data strong { color: var(--ouro); display: block; font-size: 1.2em; }
-.falta { white-space: nowrap; }
-.contagem { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 2rem; }
-.contagem div { display: flex; flex-direction: column-reverse; min-width: 5.6rem; }
-.contagem dd { font: 700 clamp(2.6rem, 5vw, 4.2rem)/1 var(--texto); font-variant-numeric: tabular-nums; }
-.contagem dt { color: var(--lilas); }
 
 /* Semáforo */
 .reflexo { justify-self: end; width: 100%; max-width: 34rem; }
@@ -185,7 +183,6 @@ footer a:first-child { margin-left: 0; }
   .modos dl { grid-template-columns: 1fr; gap: 1.5rem; }
   .ficha { grid-template-columns: 1fr; }
   .botao { padding: 1rem 1.75rem; font-size: 1.15rem; }
-  .contagem div { min-width: 4.2rem; }
   .palco canvas { width: 118%; max-width: none; margin-left: -9%; margin-top: -9vw; }
   .nome { height: 19vw; font-size: min(calc(108vw / var(--n, 6)), 19vw); }
   .pista-ficha { padding: 1rem; gap: 1rem; }
